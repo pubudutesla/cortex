@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "isqpofgIoLnwX0SHHfMOIwJ4+r3qHDMSWAPXboxNbOg=",
+  "Source": "cortex",
+  "BasePath": "_content/cortex",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

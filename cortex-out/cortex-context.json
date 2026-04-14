@@ -1,0 +1,2288 @@
+{
+  "solution": "Jackpots.Authentication",
+  "analyzedAt": "2026-04-14T08:42:50.035144Z",
+  "summary": {
+    "classes": 138,
+    "interfaces": 0,
+    "endpoints": 32,
+    "relationships": 2446,
+    "layers": [
+      "API",
+      "Application",
+      "Infrastructure",
+      "Other"
+    ]
+  },
+  "patterns": [
+    {
+      "Name": "Clean Architecture",
+      "Description": "Layered separation of concerns \u2014 each layer depends only inward.",
+      "Evidence": [
+        "API layer present",
+        "Application layer present",
+        "Infrastructure layer present"
+      ]
+    },
+    {
+      "Name": "CQRS / MediatR",
+      "Description": "Commands and queries are handled by dedicated handler classes.",
+      "Evidence": [
+        "3 handler(s)",
+        "0 command(s)",
+        "0 quer(ies)"
+      ]
+    },
+    {
+      "Name": "FluentValidation",
+      "Description": "Input validation via AbstractValidator\u003CT\u003E subclasses.",
+      "Evidence": [
+        "30 validator(s): ChangePasswordRequestValidator, ForgotPasswordRequestValidator, LoginRequestValidator, LogoutRequestValidator"
+      ]
+    },
+    {
+      "Name": "Repository Pattern \u002B Entity Framework",
+      "Description": "Data access is abstracted behind repository interfaces.",
+      "Evidence": [
+        "5 repositor(ies)",
+        "DbContext: AuthDbContext",
+        "DbContext: IdentityDbContext",
+        "DbContext: DbContext",
+        "DbContext: ICurrentUserContext",
+        "DbContext: CurrentUserContext",
+        "DbContext: JwtBearerChallengeContext",
+        "DbContext: AuthorizationHandlerContext",
+        "DbContext: ResilienceHandlerContext"
+      ]
+    },
+    {
+      "Name": "Modular DI",
+      "Description": "Dependency injection is organised into self-contained modules.",
+      "Evidence": [
+        "3 module(s): DatabaseModule, QuartzModule, FreeTextJackpotModule"
+      ]
+    },
+    {
+      "Name": "God Class Warning",
+      "Description": "Classes with 5\u002B injected dependencies are harder to test and maintain.",
+      "Evidence": [
+        "AuthService (10 deps)",
+        "UserService (9 deps)",
+        "RoleService (8 deps)",
+        "IdentityService (7 deps)",
+        "TwoFactorAuthenticationService (7 deps)"
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "Name": "AuthenticationsController",
+      "FullName": "Jackpots.Authentication.API.Controllers.AuthenticationsController",
+      "Namespace": "Jackpots.Authentication.API.Controllers",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Controller",
+      "FilePath": "src/Jackpots.Authentication.API/Controllers/AuthenticationsController.cs",
+      "injects": [
+        "ILoggerFactory",
+        "IAuthService"
+      ],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "DevController",
+      "FullName": "Jackpots.Authentication.API.Controllers.DevController",
+      "Namespace": "Jackpots.Authentication.API.Controllers",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Controller",
+      "FilePath": "src/Jackpots.Authentication.API/Controllers/DevController.cs",
+      "injects": [
+        "User\u003E"
+      ],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "PermissionsController",
+      "FullName": "Jackpots.Authentication.API.Controllers.PermissionsController",
+      "Namespace": "Jackpots.Authentication.API.Controllers",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Controller",
+      "FilePath": "src/Jackpots.Authentication.API/Controllers/PermissionsController.cs",
+      "injects": [
+        "ILoggerFactory",
+        "IPermissionService"
+      ],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "RolesController",
+      "FullName": "Jackpots.Authentication.API.Controllers.RolesController",
+      "Namespace": "Jackpots.Authentication.API.Controllers",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Controller",
+      "FilePath": "src/Jackpots.Authentication.API/Controllers/RolesController.cs",
+      "injects": [
+        "ILoggerFactory",
+        "IRoleService"
+      ],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "TwoFactorAuthenticationController",
+      "FullName": "Jackpots.Authentication.API.Controllers.TwoFactorAuthenticationController",
+      "Namespace": "Jackpots.Authentication.API.Controllers",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Controller",
+      "FilePath": "src/Jackpots.Authentication.API/Controllers/TwoFactorAuthenticationController.cs",
+      "injects": [
+        "ILoggerFactory",
+        "ITwoFactorAuthenticationService"
+      ],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UsersController",
+      "FullName": "Jackpots.Authentication.API.Controllers.UsersController",
+      "Namespace": "Jackpots.Authentication.API.Controllers",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Controller",
+      "FilePath": "src/Jackpots.Authentication.API/Controllers/UsersController.cs",
+      "injects": [
+        "ILoggerFactory",
+        "IUserService"
+      ],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "Exceptions",
+      "FullName": "JackPots.TT.Authentication.API.Resources.Exceptions",
+      "Namespace": "JackPots.TT.Authentication.API.Resources",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.API/Resources/Exceptions.Designer.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "DependencyInjectionSetup",
+      "FullName": "Jackpots.Authentication.API.Setup.DependencyInjectionSetup",
+      "Namespace": "Jackpots.Authentication.API.Setup",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.API/Setup/DependencyInjectionSetup.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "WebAppBuilder",
+      "FullName": "Jackpots.Authentication.API.Setup.WebAppBuilder",
+      "Namespace": "Jackpots.Authentication.API.Setup",
+      "Layer": "API",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.API/Setup/WebAppBuilder.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "PermissionConfiguration",
+      "FullName": "Jackpots.Authentication.Infrastructure.Configuration.PermissionConfiguration",
+      "Namespace": "Jackpots.Authentication.Infrastructure.Configuration",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/Configuration/PermissionConfiguration.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Permission\u003E"
+      ]
+    },
+    {
+      "Name": "RoleClaimConfiguration",
+      "FullName": "Jackpots.Authentication.Infrastructure.Configuration.RoleClaimConfiguration",
+      "Namespace": "Jackpots.Authentication.Infrastructure.Configuration",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/Configuration/RoleClaimConfiguration.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "RoleClaim\u003E"
+      ]
+    },
+    {
+      "Name": "RoleConfiguration",
+      "FullName": "Jackpots.Authentication.Infrastructure.Configuration.RoleConfiguration",
+      "Namespace": "Jackpots.Authentication.Infrastructure.Configuration",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/Configuration/RoleConfiguration.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Role\u003E"
+      ]
+    },
+    {
+      "Name": "UserConfiguration",
+      "FullName": "Jackpots.Authentication.Infrastructure.Configuration.UserConfiguration",
+      "Namespace": "Jackpots.Authentication.Infrastructure.Configuration",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/Configuration/UserConfiguration.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "User\u003E"
+      ]
+    },
+    {
+      "Name": "UserSessionConfiguration",
+      "FullName": "Jackpots.Authentication.Infrastructure.Configuration.UserSessionConfiguration",
+      "Namespace": "Jackpots.Authentication.Infrastructure.Configuration",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/Configuration/UserSessionConfiguration.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UserSession\u003E"
+      ]
+    },
+    {
+      "Name": "UserTokenConfiguration",
+      "FullName": "Jackpots.Authentication.Infrastructure.Configuration.UserTokenConfiguration",
+      "Namespace": "Jackpots.Authentication.Infrastructure.Configuration",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/Configuration/UserTokenConfiguration.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UserToken\u003E"
+      ]
+    },
+    {
+      "Name": "MailService",
+      "FullName": "Jackpots.Authentication.Infrastructure.MailServices.MailService",
+      "Namespace": "Jackpots.Authentication.Infrastructure.MailServices",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Service",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/MailServices/MailService.cs",
+      "injects": [
+        "IServiceProvider",
+        "IConfiguration"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IMailService"
+      ]
+    },
+    {
+      "Name": "MailTemplateProvider",
+      "FullName": "Jackpots.Authentication.Infrastructure.MailTemplates.MailTemplateProvider",
+      "Namespace": "Jackpots.Authentication.Infrastructure.MailTemplates",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/MailTemplates/MailTemplateProvider.cs",
+      "injects": [
+        "IConfiguration"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IMailTemplateProvider"
+      ]
+    },
+    {
+      "Name": "AuthDbContext",
+      "FullName": "Jackpots.Authentication.Infrastructure.Persistence.AuthDbContext",
+      "Namespace": "Jackpots.Authentication.Infrastructure.Persistence",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/Persistence/AuthDbContext.cs",
+      "injects": [
+        "DbContextOptions"
+      ],
+      "injectedBy": [
+        "EfCoreRepository\u003CT\u003E"
+      ],
+      "implements": []
+    },
+    {
+      "Name": "EfCoreRepository",
+      "FullName": "Jackpots.Authentication.Infrastructure.Persistence.EfCoreRepository\u003CT\u003E",
+      "Namespace": "Jackpots.Authentication.Infrastructure.Persistence",
+      "Layer": "Infrastructure",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Repository",
+      "FilePath": "src/Jackpots.Authentication.Infrastructure/Persistence/EfCoreRepository.cs",
+      "injects": [
+        "AuthDbContext"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IEfCoreRepository\u003CT\u003E"
+      ]
+    },
+    {
+      "Name": "BaseEntity",
+      "FullName": "Jackpots.Authentication.Entity.BaseEntity",
+      "Namespace": "Jackpots.Authentication.Entity",
+      "Layer": "Other",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Entity",
+      "FilePath": "src/Jackpots.Authentication.Entity/BaseEntity.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "Permission",
+      "FullName": "Jackpots.Authentication.Entity.Permission",
+      "Namespace": "Jackpots.Authentication.Entity",
+      "Layer": "Other",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Entity/Permission.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "Role",
+      "FullName": "Jackpots.Authentication.Entity.Role",
+      "Namespace": "Jackpots.Authentication.Entity",
+      "Layer": "Other",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Entity/Role.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "RoleClaim",
+      "FullName": "Jackpots.Authentication.Entity.RoleClaim",
+      "Namespace": "Jackpots.Authentication.Entity",
+      "Layer": "Other",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Entity/RoleClaim.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "User",
+      "FullName": "Jackpots.Authentication.Entity.User",
+      "Namespace": "Jackpots.Authentication.Entity",
+      "Layer": "Other",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Entity/User.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UserSession",
+      "FullName": "Jackpots.Authentication.Entity.UserSession",
+      "Namespace": "Jackpots.Authentication.Entity",
+      "Layer": "Other",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Entity/UserSession.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UserToken",
+      "FullName": "Jackpots.Authentication.Entity.UserToken",
+      "Namespace": "Jackpots.Authentication.Entity",
+      "Layer": "Other",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Entity/UserToken.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "ApiErrorCode",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.ApiErrorCode",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/ApiErrorCode.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "InvalidPasswordTokenException",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.InvalidPasswordTokenException",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/InvalidPasswordTokenException.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "InvalidTokenException",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.InvalidTokenException",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/InvalidTokenException.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "LoginFailedException",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.LoginFailedException",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/LoginFailedException.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "PasswordsNotMatchedException",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.PasswordsNotMatchedException",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/PasswordsNotMatchedException.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "RoleHasUsersException",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.RoleHasUsersException",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/RoleHasUsersException.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "SessionExpiredException",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.SessionExpiredException",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/SessionExpiredException.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "TokenCreationException",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.TokenCreationException",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/TokenCreationException.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "TokenRefreshLimitExceededException",
+      "FullName": "Jackpots.Authentication.Application.Exceptions.TokenRefreshLimitExceededException",
+      "Namespace": "Jackpots.Authentication.Application.Exceptions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Exceptions/TokenRefreshLimitExceededException.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UserExtension",
+      "FullName": "Jackpots.Authentication.Application.Extensions.UserExtension",
+      "Namespace": "Jackpots.Authentication.Application.Extensions",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Extensions/UserExtension.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "ChangePasswordRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.ChangePasswordRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/ChangePasswordRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "ChangePasswordRequest\u003E"
+      ]
+    },
+    {
+      "Name": "ChangePasswordResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.ChangePasswordResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/ChangePasswordResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "ChangePasswordResponse\u003E"
+      ]
+    },
+    {
+      "Name": "ForgotPasswordRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.ForgotPasswordRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/ForgotPasswordRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "ForgotPasswordRequest\u003E"
+      ]
+    },
+    {
+      "Name": "ForgotPasswordResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.ForgotPasswordResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/ForgotPasswordResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "ForgotPasswordResponse\u003E"
+      ]
+    },
+    {
+      "Name": "LoginRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.LoginRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/LoginRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "LoginRequest\u003E"
+      ]
+    },
+    {
+      "Name": "LoginResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.LoginResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/LoginResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "LoginResponse\u003E"
+      ]
+    },
+    {
+      "Name": "LogoutRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.LogoutRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/LogoutRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "LogoutRequest\u003E"
+      ]
+    },
+    {
+      "Name": "RefreshTokenRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.RefreshTokenRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/RefreshTokenRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "RefreshTokenRequest\u003E"
+      ]
+    },
+    {
+      "Name": "RefreshTokenResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.RefreshTokenResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/RefreshTokenResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "RefreshTokenResponse\u003E"
+      ]
+    },
+    {
+      "Name": "ResetPasswordRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.ResetPasswordRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/ResetPasswordRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "ResetPasswordRequest\u003E"
+      ]
+    },
+    {
+      "Name": "ResetPasswordResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.ResetPasswordResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/ResetPasswordResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "ResetPasswordResponse\u003E"
+      ]
+    },
+    {
+      "Name": "RevokeTokenRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.RevokeTokenRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/RevokeTokenRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "RevokeTokenRequest\u003E"
+      ]
+    },
+    {
+      "Name": "RevokeTokenResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.RevokeTokenResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/RevokeTokenResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "RevokeTokenResponse\u003E"
+      ]
+    },
+    {
+      "Name": "UserAccessToken",
+      "FullName": "Jackpots.Authentication.Application.Models.Auth.UserAccessToken",
+      "Namespace": "Jackpots.Authentication.Application.Models.Auth",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Auth/UserAccessToken.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UserAccessToken\u003E"
+      ]
+    },
+    {
+      "Name": "BaseMapper",
+      "FullName": "Jackpots.Authentication.Application.Models.BaseMapper\u003CTDto, TEntity\u003E",
+      "Namespace": "Jackpots.Authentication.Application.Models",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": true,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/BaseMapper.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "IRegister"
+      ]
+    },
+    {
+      "Name": "ClaimValues",
+      "FullName": "Jackpots.Authentication.Application.Models.Permission.ClaimValues",
+      "Namespace": "Jackpots.Authentication.Application.Models.Permission",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Permission/ClaimValues.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "ClaimValues\u003E"
+      ]
+    },
+    {
+      "Name": "CreatePermissionRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Permission.CreatePermissionRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Permission",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Permission/CreatePermissionRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "CreatePermissionResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Permission.CreatePermissionResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Permission",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Permission/CreatePermissionResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "CreatePermissionResponse\u003E"
+      ]
+    },
+    {
+      "Name": "PermissionDto",
+      "FullName": "Jackpots.Authentication.Application.Models.Permission.PermissionDto",
+      "Namespace": "Jackpots.Authentication.Application.Models.Permission",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Permission/PermissionDto.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "PermissionGroup",
+      "FullName": "Jackpots.Authentication.Application.Models.Permission.PermissionGroup",
+      "Namespace": "Jackpots.Authentication.Application.Models.Permission",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Permission/PermissionGroup.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UpdatePermissionRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Permission.UpdatePermissionRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Permission",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Permission/UpdatePermissionRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UpdatePermissionRequest\u003E"
+      ]
+    },
+    {
+      "Name": "UpdatePermissionResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Permission.UpdatePermissionResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Permission",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Permission/UpdatePermissionResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UpdatePermissionResponse\u003E"
+      ]
+    },
+    {
+      "Name": "CreateRoleRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.CreateRoleRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/CreateRoleRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "CreateRoleRequest\u003E"
+      ]
+    },
+    {
+      "Name": "CreateRoleResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.CreateRoleResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/CreateRoleResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "CreateRoleResponse\u003E"
+      ]
+    },
+    {
+      "Name": "CreateRoleWithUsersRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.CreateRoleWithUsersRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/CreateRoleWithUsersRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "CreateRoleWithUsersRequest\u003E"
+      ]
+    },
+    {
+      "Name": "CreateRoleWithUsersResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.CreateRoleWithUsersResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/CreateRoleWithUsersResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "CreateRoleWithUsersResponse\u003E"
+      ]
+    },
+    {
+      "Name": "DeleteRoleRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.DeleteRoleRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/DeleteRoleRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "DeleteRoleRequest\u003E"
+      ]
+    },
+    {
+      "Name": "DeleteRoleResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.DeleteRoleResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/DeleteRoleResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "DeleteRoleResponse\u003E"
+      ]
+    },
+    {
+      "Name": "GetRoleByIdRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.GetRoleByIdRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/GetRoleByIdRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "GetRoleByIdRequest\u003E"
+      ]
+    },
+    {
+      "Name": "GetRolesRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.GetRolesRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/GetRolesRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "GetRolesRequest\u003E"
+      ]
+    },
+    {
+      "Name": "GetUsersByRoleIdRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.GetUsersByRoleIdRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/GetUsersByRoleIdRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "GetUsersByRoleIdRequest\u003E"
+      ]
+    },
+    {
+      "Name": "ModuleClaim",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.ModuleClaim",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/ModuleClaim.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "RoleDto",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.RoleDto",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/RoleDto.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "RoleWithClaims",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.RoleWithClaims",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/RoleWithClaims.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UpdateRoleRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.UpdateRoleRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/UpdateRoleRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UpdateRoleRequest\u003E"
+      ]
+    },
+    {
+      "Name": "UpdateRoleResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.UpdateRoleResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/UpdateRoleResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UpdateRoleResponse\u003E"
+      ]
+    },
+    {
+      "Name": "UserAssignmentError",
+      "FullName": "Jackpots.Authentication.Application.Models.Role.UserAssignmentError",
+      "Namespace": "Jackpots.Authentication.Application.Models.Role",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/Role/UserAssignmentError.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "Disable2FARequest",
+      "FullName": "Jackpots.Authentication.Application.Models.TFA.Disable2FARequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.TFA",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/TFA/Disable2FARequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Disable2FARequest\u003E"
+      ]
+    },
+    {
+      "Name": "Disable2FAResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.TFA.Disable2FAResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.TFA",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/TFA/Disable2FAResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Disable2FAResponse\u003E"
+      ]
+    },
+    {
+      "Name": "Login2FARequest",
+      "FullName": "Jackpots.Authentication.Application.Models.TFA.Login2FARequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.TFA",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/TFA/Login2FARequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Login2FARequest\u003E"
+      ]
+    },
+    {
+      "Name": "Setup2FARequest",
+      "FullName": "Jackpots.Authentication.Application.Models.TFA.Setup2FARequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.TFA",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/TFA/Setup2FARequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Setup2FARequest\u003E"
+      ]
+    },
+    {
+      "Name": "Setup2FAResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.TFA.Setup2FAResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.TFA",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/TFA/Setup2FAResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Setup2FAResponse\u003E"
+      ]
+    },
+    {
+      "Name": "Verify2FARequest",
+      "FullName": "Jackpots.Authentication.Application.Models.TFA.Verify2FARequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.TFA",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/TFA/Verify2FARequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Verify2FARequest\u003E"
+      ]
+    },
+    {
+      "Name": "Verify2FAResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.TFA.Verify2FAResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.TFA",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/TFA/Verify2FAResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "Verify2FAResponse\u003E"
+      ]
+    },
+    {
+      "Name": "AddRoleToUserRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.AddRoleToUserRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/AddRoleToUserRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "AddRoleToUserRequest\u003E"
+      ]
+    },
+    {
+      "Name": "AddRoleToUserResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.User.AddRoleToUserResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/AddRoleToUserResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "AddRoleToUserResponse\u003E"
+      ]
+    },
+    {
+      "Name": "CreateUserRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.CreateUserRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/CreateUserRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "CreateUserResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.User.CreateUserResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/CreateUserResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "CreateUserResponse\u003E"
+      ]
+    },
+    {
+      "Name": "DeleteUserRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.DeleteUserRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/DeleteUserRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "DeleteUserResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.User.DeleteUserResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/DeleteUserResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "DeleteUserResponse\u003E"
+      ]
+    },
+    {
+      "Name": "GetByUserExternalIdRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.GetByUserExternalIdRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/GetByUserExternalIdRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "GetByUserExternalIdRequest\u003E"
+      ]
+    },
+    {
+      "Name": "GetUserByUsernameRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.GetUserByUsernameRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/GetUserByUsernameRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "GetUserRolesRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.GetUserRolesRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/GetUserRolesRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "GetUserRolesRequest\u003E"
+      ]
+    },
+    {
+      "Name": "GetUserUniqueIdRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.GetUserUniqueIdRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/GetUserUniqueIdRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "GetUserUniqueIdRequest\u003E"
+      ]
+    },
+    {
+      "Name": "GetUserUniqueIdResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.User.GetUserUniqueIdResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/GetUserUniqueIdResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "GetUserUniqueIdResponse\u003E"
+      ]
+    },
+    {
+      "Name": "LockingModel",
+      "FullName": "Jackpots.Authentication.Application.Models.User.LockingModel",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/LockingModel.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "LockingModel\u003E"
+      ]
+    },
+    {
+      "Name": "LockUserRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.LockUserRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/LockUserRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "LockUserRequest\u003E"
+      ]
+    },
+    {
+      "Name": "LockUserResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.User.LockUserResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/LockUserResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "LockUserResponse\u003E"
+      ]
+    },
+    {
+      "Name": "LogoutResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.User.LogoutResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/LogoutResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "LogoutResponse\u003E"
+      ]
+    },
+    {
+      "Name": "UnlockUserRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.UnlockUserRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/UnlockUserRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UnlockUserRequest\u003E"
+      ]
+    },
+    {
+      "Name": "UnlockUserResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.User.UnlockUserResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/UnlockUserResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UnlockUserResponse\u003E"
+      ]
+    },
+    {
+      "Name": "UpdateUserRequest",
+      "FullName": "Jackpots.Authentication.Application.Models.User.UpdateUserRequest",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/UpdateUserRequest.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UpdateUserResponse",
+      "FullName": "Jackpots.Authentication.Application.Models.User.UpdateUserResponse",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/UpdateUserResponse.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "UpdateUserResponse\u003E"
+      ]
+    },
+    {
+      "Name": "UserDto",
+      "FullName": "Jackpots.Authentication.Application.Models.User.UserDto",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/UserDto.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UserWithRolesDto",
+      "FullName": "Jackpots.Authentication.Application.Models.User.UserWithRolesDto",
+      "Namespace": "Jackpots.Authentication.Application.Models.User",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Dto",
+      "FilePath": "src/Jackpots.Authentication.Application/Models/User/UserWithRolesDto.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "AuthService",
+      "FullName": "Jackpots.Authentication.Application.Services.AuthService",
+      "Namespace": "Jackpots.Authentication.Application.Services",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Service",
+      "FilePath": "src/Jackpots.Authentication.Application/Services/AuthService.cs",
+      "injects": [
+        "IIdentityService",
+        "User\u003E",
+        "User\u003E",
+        "UserSession\u003E",
+        "IDateTimeProvider",
+        "IMailService",
+        "IConfiguration",
+        "User\u003E",
+        "AuthService\u003E",
+        "ICurrentUserContext"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IAuthService"
+      ]
+    },
+    {
+      "Name": "ClaimService",
+      "FullName": "Jackpots.Authentication.Application.Services.ClaimService",
+      "Namespace": "Jackpots.Authentication.Application.Services",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Service",
+      "FilePath": "src/Jackpots.Authentication.Application/Services/ClaimService.cs",
+      "injects": [
+        "Role\u003E",
+        "Permission\u003E",
+        "ICurrentUserContext",
+        "IDateTimeProvider",
+        "RoleClaim\u003E"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IClaimService"
+      ]
+    },
+    {
+      "Name": "DateTimeProvider",
+      "FullName": "Jackpots.Authentication.Application.Services.DateTimeProvider",
+      "Namespace": "Jackpots.Authentication.Application.Services",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Other",
+      "FilePath": "src/Jackpots.Authentication.Application/Services/DateTimeProvider.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": [
+        "IDateTimeProvider"
+      ]
+    },
+    {
+      "Name": "IdentityService",
+      "FullName": "Jackpots.Authentication.Application.Services.IdentityService",
+      "Namespace": "Jackpots.Authentication.Application.Services",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Service",
+      "FilePath": "src/Jackpots.Authentication.Application/Services/IdentityService.cs",
+      "injects": [
+        "TokenValidationParameters",
+        "IServiceProvider",
+        "IConfiguration",
+        "User\u003E",
+        "Role\u003E",
+        "IdentityService\u003E",
+        "User\u003E"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IIdentityService"
+      ]
+    },
+    {
+      "Name": "PermissionService",
+      "FullName": "Jackpots.Authentication.Application.Services.PermissionService",
+      "Namespace": "Jackpots.Authentication.Application.Services",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Service",
+      "FilePath": "src/Jackpots.Authentication.Application/Services/PermissionService.cs",
+      "injects": [
+        "Permission\u003E",
+        "IDateTimeProvider",
+        "ICurrentUserContext"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IPermissionService"
+      ]
+    },
+    {
+      "Name": "RoleService",
+      "FullName": "Jackpots.Authentication.Application.Services.RoleService",
+      "Namespace": "Jackpots.Authentication.Application.Services",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Service",
+      "FilePath": "src/Jackpots.Authentication.Application/Services/RoleService.cs",
+      "injects": [
+        "Role\u003E",
+        "IDateTimeProvider",
+        "ICurrentUserContext",
+        "IClaimService",
+        "Role\u003E",
+        "User\u003E",
+        "Permission\u003E",
+        "User\u003E"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IRoleService"
+      ]
+    },
+    {
+      "Name": "TwoFactorAuthenticationService",
+      "FullName": "Jackpots.Authentication.Application.Services.TwoFactorAuthenticationService",
+      "Namespace": "Jackpots.Authentication.Application.Services",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Service",
+      "FilePath": "src/Jackpots.Authentication.Application/Services/TwoFactorAuthenticationService.cs",
+      "injects": [
+        "User\u003E",
+        "UrlEncoder",
+        "IIdentityService",
+        "User\u003E",
+        "UserSession\u003E",
+        "IDateTimeProvider",
+        "IConfiguration"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "ITwoFactorAuthenticationService"
+      ]
+    },
+    {
+      "Name": "UserService",
+      "FullName": "Jackpots.Authentication.Application.Services.UserService",
+      "Namespace": "Jackpots.Authentication.Application.Services",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Service",
+      "FilePath": "src/Jackpots.Authentication.Application/Services/UserService.cs",
+      "injects": [
+        "User\u003E",
+        "IDateTimeProvider",
+        "User\u003E",
+        "Role\u003E",
+        "IConfiguration",
+        "IMailService",
+        "ICurrentUserContext",
+        "IMailTemplateProvider",
+        "UserService\u003E"
+      ],
+      "injectedBy": [],
+      "implements": [
+        "IUserService"
+      ]
+    },
+    {
+      "Name": "ChangePasswordRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.AuthenticationValidators.ChangePasswordRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.AuthenticationValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/AuthenticationValidators/ChangePasswordRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "ForgotPasswordRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.AuthenticationValidators.ForgotPasswordRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.AuthenticationValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/AuthenticationValidators/ForgotPasswordRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "LoginRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.AuthenticationValidators.LoginRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.AuthenticationValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/AuthenticationValidators/LoginRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "LogoutRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.AuthenticationValidators.LogoutRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.AuthenticationValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/AuthenticationValidators/LogoutRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "RefreshTokenRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.AuthenticationValidators.RefreshTokenRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.AuthenticationValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/AuthenticationValidators/RefreshTokenRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "ResetPasswordRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.AuthenticationValidators.ResetPasswordRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.AuthenticationValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/AuthenticationValidators/ResetPasswordRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "RevokeTokenRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.AuthenticationValidators.RevokeTokenRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.AuthenticationValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/AuthenticationValidators/RevokeTokenRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "CreatePermissionRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.PermissionValidators.CreatePermissionRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.PermissionValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/PermissionValidators/CreatePermissionRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "PermissionValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.PermissionValidators.CreatePermissionRequestValidator.PermissionValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.PermissionValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/PermissionValidators/CreatePermissionRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UpdatePermissionRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.PermissionValidators.UpdatePermissionRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.PermissionValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/PermissionValidators/UpdatePermissionRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "CreateRoleRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.RoleValidators.CreateRoleRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.RoleValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/RoleValidators/CreateRoleRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "CreateRoleWithUsersRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.RoleValidators.CreateRoleWithUsersRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.RoleValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/RoleValidators/CreateRoleWithUsersRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "DeleteRoleRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.RoleValidators.DeleteRoleRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.RoleValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/RoleValidators/DeleteRoleRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "GetRoleByIdRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.RoleValidators.GetRoleByIdRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.RoleValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/RoleValidators/GetRoleByIdRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "GetUserByRoleIdRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.RoleValidators.GetUserByRoleIdRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.RoleValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/RoleValidators/GetUserByRoleIdRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UpdateRoleRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.RoleValidators.UpdateRoleRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.RoleValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/RoleValidators/UpdateRoleRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "Disable2FARequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.TFAValidators.Disable2FARequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.TFAValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/TFAValidators/Disable2FARequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "Login2FARequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.TFAValidators.Login2FARequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.TFAValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/TFAValidators/Login2FARequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "Setup2FARequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.TFAValidators.Setup2FARequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.TFAValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/TFAValidators/Setup2FARequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "Verify2FARequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.TFAValidators.Verify2FARequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.TFAValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/TFAValidators/Verify2FARequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "AddRoleToUserRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.AddRoleToUserRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/AddRoleToUserRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "CreateUserRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.CreateUserRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/CreateUserRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "DeleteUserRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.DeleteUserRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/DeleteUserRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "GetByUserExternalIdRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.GetByUserExternalIdRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/GetByUserExternalIdRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "GetUserByUsernameRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.GetUserByUsernameRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/GetUserByUsernameRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "GetUserRolesRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.GetUserRolesRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/GetUserRolesRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "LockUserRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.LockUserRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/LockUserRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UnlockUserRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.UnlockUserRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/UnlockUserRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    },
+    {
+      "Name": "UpdateUserRequestValidator",
+      "FullName": "Jackpots.Authentication.Application.Validations.UserValidators.UpdateUserRequestValidator",
+      "Namespace": "Jackpots.Authentication.Application.Validations.UserValidators",
+      "Layer": "Application",
+      "IsInterface": false,
+      "IsAbstract": false,
+      "Role": "Validator",
+      "FilePath": "src/Jackpots.Authentication.Application/Validations/UserValidators/UpdateUserRequestValidator.cs",
+      "injects": [],
+      "injectedBy": [],
+      "implements": []
+    }
+  ],
+  "endpoints": [
+    {
+      "HttpMethod": "POST",
+      "Name": "Login",
+      "Route": "login",
+      "controller": "AuthenticationsController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "RefreshToken",
+      "Route": "refresh-token",
+      "controller": "AuthenticationsController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "RevokeToken",
+      "Route": "revoke-token",
+      "controller": "AuthenticationsController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "Logout",
+      "Route": "logout",
+      "controller": "AuthenticationsController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "ForgotPassword",
+      "Route": "forgot-password",
+      "controller": "AuthenticationsController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "ResetPassword",
+      "Route": "reset-password",
+      "controller": "AuthenticationsController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "ChangePassword",
+      "Route": "change-password",
+      "controller": "AuthenticationsController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "GenerateResetToken",
+      "Route": "generate-reset-token/{username}",
+      "controller": "DevController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "Create",
+      "Route": "",
+      "controller": "PermissionsController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "GetPermissions",
+      "Route": "",
+      "controller": "PermissionsController"
+    },
+    {
+      "HttpMethod": "PUT",
+      "Name": "Update",
+      "Route": "",
+      "controller": "PermissionsController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "GetById",
+      "Route": "{roleId}",
+      "controller": "RolesController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "GetRoles",
+      "Route": "",
+      "controller": "RolesController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "Create",
+      "Route": "",
+      "controller": "RolesController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "CreateWithUsers",
+      "Route": "with-users",
+      "controller": "RolesController"
+    },
+    {
+      "HttpMethod": "PUT",
+      "Name": "Update",
+      "Route": "",
+      "controller": "RolesController"
+    },
+    {
+      "HttpMethod": "DELETE",
+      "Name": "Delete",
+      "Route": "",
+      "controller": "RolesController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "GetUsersByRoleId",
+      "Route": "{roleId}/users",
+      "controller": "RolesController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "Setup2FAAsync",
+      "Route": "{username}/setup",
+      "controller": "TwoFactorAuthenticationController"
+    },
+    {
+      "HttpMethod": "PUT",
+      "Name": "Verify2FAAsync",
+      "Route": "verify",
+      "controller": "TwoFactorAuthenticationController"
+    },
+    {
+      "HttpMethod": "PUT",
+      "Name": "Disable2FAAsync",
+      "Route": "disable",
+      "controller": "TwoFactorAuthenticationController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "Login2FAAsync",
+      "Route": "login",
+      "controller": "TwoFactorAuthenticationController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "GetAllUsers",
+      "Route": "",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "GetAllActiveInactiveUsers",
+      "Route": "all",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "GetUserByUserExternalId",
+      "Route": "{userExternalId:guid}",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "CreateUser",
+      "Route": "",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "PUT",
+      "Name": "UpdateUser",
+      "Route": "",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "DELETE",
+      "Name": "DeleteUser",
+      "Route": "",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "POST",
+      "Name": "AddRoleToUserAsync",
+      "Route": "{userExternalId}/roles",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "GET",
+      "Name": "GetUserRolesAsync",
+      "Route": "{userExternalId}/roles",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "PUT",
+      "Name": "LockUser",
+      "Route": "lock-user",
+      "controller": "UsersController"
+    },
+    {
+      "HttpMethod": "PUT",
+      "Name": "UnlockUser",
+      "Route": "unlock-user",
+      "controller": "UsersController"
+    }
+  ]
+}

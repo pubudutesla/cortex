@@ -1,0 +1,27 @@
+﻿<Properties StartupConfiguration="{0F19900D-FF08-457A-A206-04A5E6383CF7}|Default">
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MultiItemStartupConfigurations />
+  <MonoDevelop.Ide.ItemProperties.Cortex__MVP PreferredExecutionTarget="MonoDevelop.Default" />
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MonoDevelop.Ide.Workbench ActiveDocument="Analyzer.cs">
+    <Files>
+      <File FileName="Program.cs" Line="13" Column="2" IsPinned="True" />
+      <File FileName="Analyzer.cs" Line="110" Column="89" IsPinned="True" />
+      <File FileName="GraphWriter.cs" Line="104" Column="17" IsPinned="True" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="Cortex_MVP" expanded="True">
+            <Node name="Cortex_MVP" expanded="True">
+              <Node name="Analyzer.cs" selected="True" />
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+</Properties>
